@@ -1,13 +1,14 @@
-**TXTaICS.py**
+Código para generar calendarios en formato ICS a partir de un archivo **GUARDIAS.TXT** cuyo contenido
+deberá ser el cuerpo del mensaje del correo enviado por guardias tal como se recibe.
 
-Genera un calendario llamado *guardias.ics* con las _guardias_ asignadas.
-Requiere de *GUARDIAS.TXT* en el mismo directorio (path) cuyo contenido es el cuerpo del mensaje en el correo que envían desde guardias.
+El diálogo ofrece las siguientes opciones:
+    1.  Generar ICS con guardias.
+    2.  Generar ICS con libres adicionales.
+    3.  Generar ICS con libres reglamentarios.
+    4.  Generar ICS completo (con guardias, libres reglamentarios y libres adicionales).
+        (también se generarán los ICS para las opciones 1, 2 y 3)
+    5.  Ver guardias.
+    6.  Salir.
 
-**generador_adicionales_ICS.py**
-
-Genera un calendario llamado *libres_adicionales.ics* con los _libres adicionales_ asignados.
-Requiere de *GUARDIAS.TXT* en el mismo directorio (path) cuyo contenido es el cuerpo del mensaje en el correo que envían desde guardias.
-
-No existe aquí un código que genere eventos de calendario con los días _libres reglamentarios_.
-
-George Aghazarian - aghazarian@pm.me
+***Creado por George Aghazarian*** - *aghazarian@pm.me*
+*Última revisión: domingo 21/12/2025 - 19:30*
