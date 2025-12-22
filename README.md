@@ -1,3 +1,7 @@
+**main.py**
+
+**--------------------------------------------------------------------------------------------------------------**
+
 Código para generar calendarios en formato ICS a partir de un archivo **GUARDIAS.TXT** cuyo contenido
 deberá ser el cuerpo del mensaje del correo enviado por guardias tal como se recibe.
 
@@ -10,5 +14,17 @@ El diálogo ofrece las siguientes opciones:
     5.  Ver guardias.
     6.  Salir.
 
-***Creado por George Aghazarian*** - *aghazarian@pm.me*
+Creado por ***George Aghazarian*** - *aghazarian@pm.me*
 *Última revisión: domingo 21/12/2025 - 19:30*
+
+
+**guardias2ICS(IAgen).py**
+
+**--------------------------------------------------------------------------------------------------------------**
+
+Recibe **GUARDIAS.TXT** cuyo contenido es el cuerpo del mail recibido desde guardias
+y devuelve **GUARDIAS.ICS** calendario iCal con todos los eventos: guardias, libres y adicionales.
+
+Generado 100% con IA Aria de Navegador Opera para Android el día 22 de diciembre de 2025.
+Instrucciones dadas por ***George Aghazarian*** - *aghazarian@pm.me*
+*Última revisión: 22/12/2025 - 14:30*
