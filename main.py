@@ -12,7 +12,7 @@ El diálogo ofrece las siguientes opciones:
     6.  Salir.
 
 Creado por George Aghazarian - aghazarian@pm.me
-Última revisión: domingo 21/12/2025 - 19:30
+Última revisión: domingo 21/12/2025 - 21:00
 '''
 
 
@@ -285,7 +285,8 @@ def preparar_ICS(ics):
 
 def fusionar():
     '''Fusiona los calendarios generados en uno llamado guardias.ics.
-    Si no se encuentran los archivos ICS fuente llama a los generadores.'''
+    Se llama a los generadores de cada ICS para asegurar la disponibilidad.
+    luego se llama a preparar_ICS()'''
 
     input_files = [
         'guardias_sin_libres.ics', 
@@ -293,19 +294,13 @@ def fusionar():
         'libres_reglamentarios.ics'
     ]
     
-    # Verificar y crear archivos si no existen
-    for file in input_files:
-
-        if file == 'guardias_sin_libres.ics':
-            guardias()
-            preparar_ICS('guardias_sin_libres.ics')
-        elif file == 'libres_adicionales.ics':
-            adicionales()
-            preparar_ICS('libres_adicionales.ics')
-        elif file == 'libres_reglamentarios.ics':
-            reglamentarios()
-            preparar_ICS('libres_reglamentarios.ics')
-        
+    # Para asegurar la existencia de los ICS fuente llamamos a los generadores y preparamos para fusionar.
+    guardias()
+    preparar_ICS('guardias_sin_libres.ics')
+    adicionales()
+    preparar_ICS('libres_adicionales.ics')
+    reglamentarios()
+    preparar_ICS('libres_reglamentarios.ics')
 
     output_file = 'guardias.ics'
     
