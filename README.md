@@ -27,3 +27,19 @@ Generado 100% con IA Aria de Navegador Opera para Android el día 22 de diciembr
 
 Instrucciones dadas por ***George Aghazarian*** - *aghazarian@pm.me*
 *Última revisión: 22/12/2025 - 14:30*
+
+
+**--------------------------------------------------------------------------------------**
+
+**paste2guardiasICS(IAhelp).py**
+
+Adaptación que sustituye la carga de <guardias.txt> por la solicitud de pegar su contenido al usuario.
+
+
+**--------------------------------------------------------------------------------------**
+
+**guardias_app.py**
+
+Implementación con **FLASK** para correr en la web.
+Probado exitosamente en *https://www.pythonanywhere.com/*
+
