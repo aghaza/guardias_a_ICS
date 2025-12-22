@@ -1,7 +1,5 @@
 **main.py**
 
-**--------------------------------------------------------------------------------------------------------------**
-
 Código para generar calendarios en formato ICS a partir de un archivo **GUARDIAS.TXT** cuyo contenido
 deberá ser el cuerpo del mensaje del correo enviado por guardias tal como se recibe.
 
@@ -18,16 +16,9 @@ Creado por ***George Aghazarian*** - *aghazarian@pm.me*
 *Última revisión: domingo 21/12/2025 - 19:30*
 
 
-
-
-
-
-
-
+**--------------------------------------------------------------------------------------**
 
 **guardias2ICS(IAgen).py**
-
-**--------------------------------------------------------------------------------------------------------------**
 
 Recibe **GUARDIAS.TXT** cuyo contenido es el cuerpo del mail recibido desde guardias
 y devuelve **GUARDIAS.ICS** calendario iCal con todos los eventos: guardias, libres y adicionales.
