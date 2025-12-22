@@ -9,7 +9,22 @@ Instrucciones dadas por George Aghazarian - aghazarian@pm.me
 '''
 
 from datetime import datetime, time, timedelta
+from os import system, path
 
+if system('clear') != 0: system('cls')
+if not path.exists('guardias.txt'):
+	print('''
+Este programa requiere del archivo <guardias.txt> cuyo contenido debe ser
+el cuerpo del correo recibido con las guardias del mes.
+
+Puede generar <guardias.txt> creando un archivo de texto plano y pegando
+en su contenido el cuerpo del mensaje de correo.
+
+Saliendo...
+
+''')
+	exit()
+	
 def crear_evento_ics(uid, summary, dtstart, dtend=None, all_day=False):
     """
     Crea un string con un evento iCal.
