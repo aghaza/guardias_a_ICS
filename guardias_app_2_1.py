@@ -242,7 +242,7 @@ FORM_BODY = """
       <a href="mailto:{{ mail_del }}?subject={{ asunto_del_encoded }}">{{ mail_del }}</a>
       con el asunto «{{ asunto_del }}». Este servicio NO USA cookies de ningún tipo.
       Tampoco existe telemetría ni estadística de ninguna clase aquí. El texto que se pega
-      en la caja de texto arriba se procesa y se descarta inmediatemante.<br><br>
+      en la caja de texto arriba se procesa y se descarta inmediatamente.<br><br>
       😄 <strong>Aviso:</strong> Si pegás algo diferente al contenido del mail de guardias no tengo ni
       idea qué puede salir.
     </div>
@@ -274,7 +274,7 @@ EXITO_BODY = """
       <a href="mailto:{{ mail_del }}?subject={{ asunto_del_encoded }}">{{ mail_del }}</a>
       con el asunto «{{ asunto_del }}». Ningún archivo generado contiene más información que
       bases y horarios. Si querés ver el código que procesa estos datos me
-      lo podés seolicitar al mismo mail.
+      lo podés solicitar al mismo mail.
     </div>
     <p style="text-align:center;margin-top:25px;"><a href="/">↩️ Convertir otro correo</a></p>
   </div>
