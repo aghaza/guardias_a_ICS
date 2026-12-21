@@ -1,4 +1,4 @@
-'''
+''' 
     guardias_app_2_1.py — Convertidor de guardias a iCal (Flask), versión 2.1 - Diciembre 2026.
     Basado en guardias_app.py v2.0 (subido desde PythonAnywhere, se conserva como base funcional).
 
@@ -56,6 +56,9 @@
       * Se alinea justificado en los mensajes de avisos.
       * Se aclara el tratamiento y persistencia de datos
 
+    Ajuste dic 2026: enlaces a la política de privacidad (ruta /privacidad que sirve
+    privacidad.html ubicado junto a este módulo) en el formulario, la página de éxito y el pie.
+
     Uso: pegar el texto del mail de guardias, descargar el ICS o suscribirse vía webcal.
     Autor original: George Aghazarian - aghazarian@pm.me
 '''
@@ -67,6 +70,9 @@ import os
 import re
 import secrets
 import time as time_mod
+
+DIRECTORIO_APP = os.path.dirname(os.path.abspath(__file__))
+ARCHIVO_PRIVACIDAD = os.path.join(DIRECTORIO_APP, "privacidad.html")
 
 app = Flask(__name__)
 
@@ -242,7 +248,8 @@ FORM_BODY = """
       <a href="mailto:{{ mail_del }}?subject={{ asunto_del_encoded }}">{{ mail_del }}</a>
       con el asunto «{{ asunto_del }}». Este servicio NO USA cookies de ningún tipo.
       Tampoco existe telemetría ni estadística de ninguna clase aquí. El texto que se pega
-      en la caja de texto arriba se procesa y se descarta inmediatamente.<br><br>
+      en la caja de texto arriba se procesa y se descarta inmediatamente. Los detalles
+      completos están en la <a href="/privacidad">política de privacidad</a>.<br><br>
       😄 <strong>Aviso:</strong> Si pegás algo diferente al contenido del mail de guardias no tengo ni
       idea qué puede salir.
     </div>
@@ -274,7 +281,8 @@ EXITO_BODY = """
       <a href="mailto:{{ mail_del }}?subject={{ asunto_del_encoded }}">{{ mail_del }}</a>
       con el asunto «{{ asunto_del }}». Ningún archivo generado contiene más información que
       bases y horarios. Si querés ver el código que procesa estos datos me
-      lo podés solicitar al mismo mail.
+      lo podés solicitar al mismo mail.<br><br>
+      🔒 Los detalles completos están en la <a href="/privacidad">política de privacidad</a>.
     </div>
     <p style="text-align:center;margin-top:25px;"><a href="/">↩️ Convertir otro correo</a></p>
   </div>
@@ -305,7 +313,7 @@ def render_pagina(body_dict):
 <body>
 """ + cuerpo + """
   <div class="footer">
-    Versión 2.1 • Diciembre 2026
+    Versión 2.1 • Diciembre 2026 • <a href="/privacidad" style="color:inherit;">Política de privacidad</a>
   </div>
 </body>
 </html>"""
@@ -376,6 +384,13 @@ def descargar(token, filename):
         as_attachment=True,
         download_name=filename,
     )
+
+@app.route("/privacidad")
+def privacidad():
+    # Sirve privacidad.html ubicado junto a este módulo (mismo directorio)
+    if not os.path.isfile(ARCHIVO_PRIVACIDAD):
+        abort(404, "No se encontró el archivo de política de privacidad.")
+    return send_file(ARCHIVO_PRIVACIDAD, mimetype="text/html")
 
 if __name__ == "__main__":
     # Solo para pruebas locales; en PythonAnywhere sirve el WSGI, no esto.
