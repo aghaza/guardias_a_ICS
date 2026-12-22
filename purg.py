@@ -4,14 +4,14 @@
     Purga los .ics de CARPETA_ICS con más de RETENCION_DIAS (45) días de antigüedad,
     para cumplir con la política de privacidad cuando el servicio no se usa.
 
-    Ubicación: misma carpeta que guardias_app_2_1.py (no depende de él).
+    Ubicación: misma carpeta que guardias_app.py (no depende de él).
     Uso:  python3 purg.py            (borra de verdad)
           python3 purg.py --dry-run  (muestra qué borraría, sin tocar nada)
 
     Cada pasada agrega una línea al final de LOG_PATH con fecha, modo, cantidad
     de archivos afectados y errores. Si el log no crece, la tarea no está corriendo.
 
-    Mantener USUARIO_PA, CARPETA_ICS y RETENCION_DIAS alineados con guardias_app_2_1.py.
+    Mantener USUARIO_PA, CARPETA_ICS y RETENCION_DIAS alineados con guardias_app.py.
 '''
 
 import os
